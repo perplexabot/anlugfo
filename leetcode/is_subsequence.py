@@ -96,7 +96,6 @@ class Solution:
                 si += 1
                 if si == len(s):
                     return True
-            ti += 1
         return True if si == len(s) else False
 
 
