@@ -93,17 +93,24 @@ T:
 
 
 class Solution:
+    # memoized version / no for loop
     def wordBreak(self, s: str, wordDict: list[str]) -> bool:
+        dp = {}
+
         def bbb(st, en, s, words):
             if st == len(s):
                 return True
             if en > len(s):
                 return False
 
-            # can memoize this
+            if (st, en) in dp:
+                return False
+
             if s[st:en] in words:
                 if bbb(en, en + 1, s, words):
                     return True
+                else:
+                    dp[(st, en)] = False
 
             return bbb(st, en + 1, s, words)
 
@@ -121,6 +128,22 @@ cases = [
     ("aba", ["a", "b"], True),
     ("aba", ["ab", "c"], False),
     ("aba", ["a", "ab", "c"], True),
+    (
+        "aaaaaaaaaaaaaaaaaaaaaaaab",
+        [
+            "a",
+            "aa",
+            "aaa",
+            "aaaa",
+            "aaaaa",
+            "aaaaaa",
+            "aaaaaaa",
+            "aaaaaaaa",
+            "aaaaaaaaa",
+            "aaaaaaaaaa",
+        ],
+        False,
+    ),
 ]
 
 sol = Solution()
